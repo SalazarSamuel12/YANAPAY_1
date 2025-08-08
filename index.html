@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YANAPAY - Un mundo más justo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="bgAudio" loop autoplay muted>
+    <source src="1 minuto de relajacion,1 minuto de musica relajante,1 minuto para relajarse,musica de relajacion 1.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- Fondo animado con partículas -->
+    <div class="background" id="background"></div>
+    
+    <!-- Contenido principal -->
+    <div class="splash-container">
+        <div class="text-animation">Cada donación es un paso hacia un mundo más justo</div>
+        <div class="logo-container">
+            <img src="Logo Yanapay (1).png" alt="Logo YANAPANA">
+        </div>
+        <button class="continue-btn" id="continueBtn">CONTINUAR</button>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+        const audio = document.getElementById('bgAudio');
+        
+        // Intenta activar el sonido después de un pequeño retraso
+        setTimeout(() => {
+            audio.muted = false;
+            audio.play().catch(e => console.log("Error al reproducir:", e));
+        }, 1000);
+    });
+        // Crear partículas para el fondo
+        function createParticles() {
+            const background = document.getElementById('background');
+            const particleCount = window.innerWidth < 768 ? 30 : 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamaño aleatorio entre 3px y 8px
+                const size = Math.random() * 5 + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posición inicial aleatoria
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.bottom = `-${size}px`;
+                
+                // Duración de animación aleatoria
+                const duration = Math.random() * 10 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Retraso aleatorio
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                background.appendChild(particle);
+            }
+        }
+        
+        // Redirigir al main después de la animación
+        document.getElementById('continueBtn').addEventListener('click', function() {
+            window.location.href = "main.html"; // Cambia esta ruta según tu estructura
+        });
+        
+        // También puedes redirigir automáticamente después de un tiempo
+        setTimeout(() => {
+            // window.location.href = "main.html";
+        }, 8000); // 8 segundos
+        
+        // Inicializar partículas al cargar
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
